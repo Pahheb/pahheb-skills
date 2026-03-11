@@ -40,21 +40,21 @@ This skill should be used when:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    AUR Package Development                       │
+│                    AUR Package Development                      │
 ├─────────────────────────────────────────────────────────────────┤
-│  1. Planning                                                   │
+│  1. Planning                                                    │
 │     ↓                                                           │
-│  2. Create PKGBUILD  ───→ aur-pkgbuild skill                  │
+│  2. Create PKGBUILD  ───→ aur-pkgbuild skill                    │
 │     ↓                                                           │
-│  3. Verify Guidelines ──→ aur-package-guidelines skill         │
+│  3. Verify Guidelines ──→ aur-package-guidelines skill          │
 │     ↓                                                           │
-│  4. Build & Test ──────→ aur-makepkg skill                   │
+│  4. Build & Test ───────→ aur-makepkg skill                     │
 │     ↓                                                           │
-│  5. Audit Package ──────→ aur-audit skill                    │
+│  5. Audit Package ──────→ aur-audit skill                       │
 │     ↓                                                           │
-│  6. Submit to AUR ──────→ aur-submission skill               │
+│  6. Submit to AUR ──────→ aur-submission skill                  │
 │     ↓                                                           │
-│  7. Maintain Package ─────→ aur-submission skill               │
+│  7. Maintain Package ───→ aur-submission skill                  │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -137,7 +137,7 @@ epoch=
 pkgdesc="A short description of the package"
 arch=('x86_64')
 url="https://example.com"
-license=('GPL-3.0-or-later')
+license=('SPDX License Identifier')
 makedepends=()
 depends=()
 optdepends=()
@@ -200,6 +200,9 @@ namcap package-name.pkg.tar.zst
 
 # Check bash syntax (with recommended exclusions for PKGBUILD)
 shellcheck --shell=bash --exclude=SC2034,SC2154,SC2164 PKGBUILD
+
+# Check that the package builds in a chroot
+pkgctl build
 ```
 
 ## Best Practices Summary
