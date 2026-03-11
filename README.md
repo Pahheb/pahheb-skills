@@ -1,6 +1,6 @@
 # pahheb-skills
 
-A collection of AI agent skills covering diverse topics for enhanced productivity.
+A collection of AI agent skills covering diverse topics for enhanced productivity and better adherence to requirements.
 
 ## Skills
 
@@ -15,10 +15,39 @@ A collection of AI agent skills covering diverse topics for enhanced productivit
 - **aur-pacman** - Pacman usage guide
 - **aur-helpers** - AUR helper tools (yay, paru, etc.)
 
+## Installation
+
+First, create a symlink to this repository's aur-guides directory:
+
+```bash
+ln -s /path/to/pahheb-skills/aur-guides /tool/install/path
+```
+
+Replace `/path/to/pahheb-skills` with the actual path to this repository on your machine, and `tool/install/path` with your tool's specific path (see table below).
+
+## Supported Tools
+
+| Tool | Install Path | How to Invoke |
+| :--- | :--- | :--- |
+| Claude Code | `~/.claude/skills/` | `Use @aur-guides to help me create...` |
+| Gemini CLI | `~/.gemini/skills/` | `Use aur-guides to help me create...` |
+| Codex | `~/.agents/skills/` | `Use aur-guides to help me create...` |
+| OpenCode | `~/.config/opencode/skills/` | `Use aur-guides to help me create...` |
+| Cursor | `~/.cursor/skills/` | `@aur-guides help me create...` |
+| Windsurf | `~/.codeium/windsurf/skills/` | `@aur-guides help me create...` |
+| Antigravity | `~/.gemini/antigravity/skills/` | `Use @aur-guides to help me create...` |
+
 ## Usage
 
-Each skill can be loaded independently or through the main dispatcher skill. Skills are designed for Claude Code and other AI agent frameworks.
+After installation, simply ask the AI agent about AUR-related tasks:
+
+> "Use @aur-guides to help me create a PKGBUILD for my project"
+> "Use @aur-makepkg to build this package"
+> "Use @aur-submission to submit my package to the AUR"
+
+The aur-guides skill is the main/router skill that will dispatch to the appropriate specialized skill based on your query.
+The other skills are specialized in specific isolated tasks, intended for more fine-grained work and higher token efficiency.
 
 ## License
 
-MIT License - See individual skill files for details.
+MIT License. Feel free to contribute.
